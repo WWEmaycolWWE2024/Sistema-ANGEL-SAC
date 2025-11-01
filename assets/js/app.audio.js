@@ -1,0 +1,1 @@
+(function(w){w.App=w.App||{};w.App.audio={beep(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator();const g=ctx.createGain();o.frequency.value=880;g.gain.value=.02;o.connect(g);g.connect(ctx.destination);o.start();setTimeout(()=>{o.stop();ctx.close()},110);}catch(e){}}}})(window);

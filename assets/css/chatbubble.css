@@ -1,0 +1,108 @@
+#angel-bubble {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(90deg,#ff2bd6,#00e1ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00e1ff80;
+  z-index: 9999;
+  transition: all .25s ease;
+}
+#angel-bubble:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #00e1ff;
+}
+#angel-bubble img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+#angel-frame {
+  position: fixed;
+  bottom: 100px;
+  right: 24px;
+  width: 380px;
+  height: 480px;
+  border: none;
+  border-radius: 20px;
+  display: none;
+  box-shadow: 0 0 25px #000a;
+  z-index: 9998;
+  background: #0b1232;
+}
+#angel-frame.open {
+  display: block;
+  animation: fadeIn .3s ease;
+}
+#angel-frame.closing {
+  animation: fadeOut .3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOut {
+  from { opacity:1; transform:translateY(0); }
+  to { opacity:0; transform:translateY(20px); }
+}
+
+/* --- ESTILOS INTERNOS DEL CHATBOT (DENTRO DEL IFRAME) --- */
+.bot-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.opt-btn {
+  background: linear-gradient(90deg,#ff2bd6,#00e1ff);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: transform .2s;
+  font-size: 0.9rem;
+}
+.opt-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #00e1ff80;
+}
+
+.measure-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.measure-form input {
+  border: 1px solid #00e1ff40;
+  background: #0e1540;
+  border-radius: 6px;
+  color: #fff;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+.measure-form button {
+  background: linear-gradient(90deg,#ff2bd6,#00e1ff);
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .2s;
+}
+.measure-form button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #00e1ff80;
+}
